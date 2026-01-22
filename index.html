@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Video Course Blueprint</title>
+    <style>
+        :root {
+            --primary-dark: #0f172a; /* Dark Blue */
+            --primary-light: #1e293b; /* Lighter Blue for Sidebar */
+            --accent: #3b82f6; /* Bright Blue */
+            --text-light: #f1f5f9;
+            --text-dark: #334155;
+            --bg-white: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Prevent body scroll, handle inside containers */
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: 1.5rem;
+            text-align: center;
+            flex-shrink: 0;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            flex: 1;
+            overflow: hidden; /* Scroll handled in panels */
+        }
+
+        /* Sidebar Navigation (30%) */
+        .sidebar {
+            width: 30%;
+            background-color: var(--primary-light);
+            color: var(--text-light);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #334155;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            padding: 1.2rem;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            border-bottom: 1px solid #334155;
+            transition: background 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-btn:hover {
+            background-color: #334155;
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent);
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-btn::after {
+            content: '›';
+            font-size: 1.2rem;
+        }
+
+        /* Content Area (70%) */
+        .content-area {
+            width: 70%;
+            padding: 2rem;
+            overflow-y: auto;
+            background-color: #f8fafc;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Dashboard Cards */
+        .summary-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--accent);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-item strong {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-item span {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* Calculator */
+        .calc-container {
+            background: var(--primary-dark);
+            color: white;
+            padding: 2rem
